@@ -500,6 +500,8 @@
              }
          </text>;
 
+    // Evolt fork: autoFocus is not applied to the column select. The EVIA Panel focuses the matching filter's value
+    // input itself when the panel opens from a column header, so the user can type the value straight away.
     internal RenderFragment Filter(IFilterDefinition<T> filterDefinition, Column<T>? column, bool autoFocus = false) =>
         @<text>
             @{
@@ -520,8 +522,7 @@
                                    Label="@Localizer[LanguageResource.MudDataGrid_Column]" 
                                    Dense="true" 
                                    Margin="@Margin.Dense"
-                                   Class="filter-field"
-                                   AutoFocus="@autoFocus">
+                                   Class="filter-field">
                             @foreach (var renderColumn in RenderedColumns.Where(x => x.Filterable != false))
                             {
                                 <MudSelectItem T="Column<T>" Value="@renderColumn">@renderColumn.Title</MudSelectItem>

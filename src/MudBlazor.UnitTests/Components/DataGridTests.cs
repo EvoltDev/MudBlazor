@@ -4479,9 +4479,8 @@ namespace MudBlazor.UnitTests.Components
                 .ToArray();
 
             filterFieldSelects.Should().HaveCount(2);
-            filterFieldSelects.Count(x => x.Instance.AutoFocus).Should().Be(1);
-            filterFieldSelects[0].Instance.AutoFocus.Should().BeFalse();
-            filterFieldSelects[1].Instance.AutoFocus.Should().BeTrue();
+            // Evolt fork: the column select never takes focus; the app focuses the value input of the matching filter.
+            filterFieldSelects.Should().OnlyContain(x => !x.Instance.AutoFocus);
         }
 
         [Test]
