@@ -14,10 +14,14 @@ using MudBlazor.Utilities;
 namespace MudBlazor
 {
     /// <summary>
-    /// Represents a vertical set of values.
+    /// Base class for columns in a <see cref="MudDataGrid{T}"/> such as <see cref="PropertyColumn{T, TProperty}"/>, <see cref="TemplateColumn{T}"/>, and <see cref="SelectColumn{T}"/>.
     /// </summary>
     /// <typeparam name="T">The kind of item for this column.</typeparam>
-    /// <seealso cref="MudDataGrid{T}"/>
+    /// <seealso cref="HierarchyColumn{T}" />
+    /// <seealso cref="MudDataGrid{T}" />
+    /// <seealso cref="PropertyColumn{T, TProperty}" />
+    /// <seealso cref="SelectColumn{T}" />
+    /// <seealso cref="TemplateColumn{T}" />
     public abstract partial class Column<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties)] T> : MudComponentBase, IDisposable
     {
         private static readonly RenderFragment<CellContext<T>> EmptyChildContent = _ => builder => { };
@@ -25,6 +29,8 @@ namespace MudBlazor
         internal ParameterState<bool> GroupingState { get; }
         internal ParameterState<bool> _groupExpandedState;
         internal ParameterState<int> _groupByOrderState;
+        internal ParameterState<int?> _orderState;
+        internal int RegistrationIndex { get; set; }
 
         /// <summary>
         /// The data grid which owns this column.
@@ -119,6 +125,26 @@ namespace MudBlazor
         /// </summary>
         [Parameter]
         public Func<T, object>? GroupBy { get; set; }
+
+        /// <summary>
+        /// The display order of this column relative to other reorderable columns.
+        /// </summary>
+        /// <remarks>
+        /// Defaults to <c>null</c>. When unset, the declaration order is used.
+        /// A column added after the first render is ranked directly after the column that preceded it when it entered, so a reset to <c>null</c> does not restore its markup position.
+        /// A parameter-driven change to this value is applied when the grid next renders.
+        /// Values past the last position keep their order relative to other explicit columns rather than exact positions.
+        /// </remarks>
+        [Parameter, ParameterState]
+        [Category(CategoryTypes.DataGrid.Behavior)]
+        public int? Order { get; set; }
+
+        /// <summary>
+        /// Occurs when the <see cref="Order"/> property has changed.
+        /// </summary>
+        [Parameter]
+        [Category(CategoryTypes.DataGrid.Behavior)]
+        public EventCallback<int?> OrderChanged { get; set; }
 
         /// <summary>
         /// The order in which values are grouped when there are more than one group
@@ -384,7 +410,7 @@ namespace MudBlazor
         /// The culture used to parse, filter, and display values in this column.
         /// </summary>
         /// <remarks>
-        /// Defaults to <see cref="MudDataGrid{T}.Culture"/>.
+        /// Defaults to <see cref="MudDataGrid{T}.Culture"/>.  When neither value is set, formatting uses the current culture.
         /// </remarks>
         [Parameter]
         [Category(CategoryTypes.Table.Appearance)]
@@ -540,6 +566,8 @@ namespace MudBlazor
             new CssBuilder("mud-table-cell")
                 .AddClass("footer-cell")
                 .AddClass("mud-table-cell-hide", HideSmall)
+                .AddClass("sticky-left", StickyLeft)
+                .AddClass("sticky-right", StickyRight)
                 .AddClass(Class)
                 .Build();
 
@@ -605,7 +633,6 @@ namespace MudBlazor
         // These are set in OnInitialized() so they can't be null
         internal HeaderContext<T> headerContext = null!;
         private FilterContext<T> filterContext = null!;
-        internal FooterContext<T> footerContext = null!;
 
         // Cached filter definition to avoid repeated lookups during rendering
         private IFilterDefinition<T>? _cachedFilterDefinition;
@@ -665,6 +692,10 @@ namespace MudBlazor
                 .WithParameter(() => GroupExpanded)
                 .WithEventCallback(() => GroupExpandedChanged)
                 .WithChangeHandler(OnGroupExpandedChangedAsync);
+            _orderState = registerScope.RegisterParameter<int?>(nameof(Order))
+                .WithParameter(() => Order)
+                .WithEventCallback(() => OrderChanged)
+                .WithChangeHandler(OnOrderChangedAsync);
             _groupByOrderState = registerScope.RegisterParameter<int>(nameof(GroupByOrder))
                 .WithParameter(() => GroupByOrder)
                 .WithEventCallback(() => GroupByOrderChanged)
@@ -676,6 +707,9 @@ namespace MudBlazor
         private void OnGroupByOrderChangedAsync() => DataGrid?.GroupItems();
 
         private void OnGroupExpandedChangedAsync() => DataGrid?.GroupItems();
+
+        private Task OnOrderChangedAsync(ParameterChangedEventArgs<int?> args)
+            => DataGrid?.OnColumnOrderParameterChangedAsync(this, args) ?? Task.CompletedTask;
 
         protected override void OnInitialized()
         {
@@ -703,9 +737,6 @@ namespace MudBlazor
 
             // Add the FilterContext
             filterContext = new FilterContext<T>(DataGrid);
-
-            // Add the FooterContext
-            footerContext = new FooterContext<T>(DataGrid);
         }
 
         internal IReadOnlyCollection<string> GetFilterOperators(FieldType fieldType)
@@ -836,6 +867,13 @@ namespace MudBlazor
         protected internal virtual string? ContentFormat { get; }
 
         protected internal abstract object? CellContent(T item);
+
+        /// <summary>
+        /// Gets the cell content value for the specified item.
+        /// </summary>
+        /// <param name="item">The item to retrieve the cell content for.</param>
+        /// <returns>The cell content value, or <c>null</c> if not available.</returns>
+        public object? GetCellContent(T item) => CellContent(item);
 
         protected internal abstract object? PropertyFunc(T item);
 

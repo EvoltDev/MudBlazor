@@ -10,8 +10,13 @@ using MudBlazor.Charts;
 namespace MudBlazor;
 
 /// <summary>
-/// Represents a graphic display of data values in a line, bar, stacked bar, pie, heat map, or donut shape.
+/// Charts plot numeric data as line, bar, stacked bar, pie, donut, radar, rose, heat map, time series, scatter, or Sankey graphics.
+/// Choose the graphic with the <see cref="ChartType"/> parameter.
 /// </summary>
+/// <typeparam name="T">The numeric type of the data values, such as <c>double</c> or <c>int</c>.</typeparam>
+/// <seealso cref="ChartOptions" />
+/// <seealso cref="ChartSeries{T}" />
+/// <seealso cref="ChartType" />
 public partial class MudChart<T> where T : struct, INumber<T>, IMinMaxValue<T>, IFormattable
 {
     [Inject]
@@ -49,7 +54,9 @@ public partial class MudChart<T> where T : struct, INumber<T>, IMinMaxValue<T>, 
 
     protected override void OnAfterRender(bool firstRender)
     {
-        if (firstRender && ChartReference is not null)
+        // The second render only exists to cascade the inner chart to overlay charts in ChildContent.
+        // Without overlays it would rebuild and redraw the inner chart for nothing.
+        if (firstRender && ChartReference is not null && ChildContent is not null)
         {
             StateHasChanged();
         }
@@ -77,7 +84,11 @@ public partial class MudChart<T> where T : struct, INumber<T>, IMinMaxValue<T>, 
 
         if (firstRender)
         {
-            _hasFixedParent = await JsRuntime.InvokeAsync<bool>("hasDefinedParentHeight", _containerRef);
+            var (success, hasFixedParent) = await JsRuntime.InvokeAsyncWithErrorHandling<bool>("hasDefinedParentHeight", _containerRef);
+            if (success)
+            {
+                _hasFixedParent = hasFixedParent;
+            }
         }
 
         if (_hasFixedParent != previousHasFixedParent)
