@@ -204,6 +204,12 @@
       border-color: var(--mud-palette-action-disabled);
     }
 
+    // Evolt fork: disabled and read-only outlined fields get a dashed border, so they read as "can't change this".
+    &.mud-disabled .mud-input-outlined-border,
+    &.mud-input-readonly .mud-input-outlined-border {
+      border-style: dashed;
+    }
+
     &.mud-input-adorned-start {
       padding-left: 14px;
       padding-inline-start: 14px;

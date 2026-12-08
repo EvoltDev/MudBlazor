@@ -49,6 +49,7 @@ namespace MudBlazor
                 .AddClass("mud-input-underline", Underline && Variant != Variant.Outlined)
                 .AddClass("mud-shrink", !string.IsNullOrEmpty(ReadText) || Adornment == Adornment.Start || !string.IsNullOrWhiteSpace(Placeholder) || ShrinkLabel)
                 .AddClass("mud-disabled", GetDisabledState())
+                .AddClass("mud-input-readonly", ShowsReadOnly)
                 .AddClass("mud-input-error", HasErrors)
                 .AddClass($"mud-typography-{Typo.ToStringFast(true)}")
                 .AddClass(Class)

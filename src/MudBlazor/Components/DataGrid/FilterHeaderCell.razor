@@ -18,15 +18,15 @@
             <MudStack Row="true">
                 @if (fieldType.IsString && !(@operator ?? "").EndsWith("empty"))
                 {
-                    <MudTextField T="string" Value="@valueString" ValueChanged="@StringValueChangedAsync" FullWidth="true" Placeholder="@Localizer[LanguageResource.MudDataGrid_FilterValue]" Margin="@Margin.Dense" Immediate="true" DebounceInterval="@(!DataGrid.HasServerData ? 0 : 500.0)" />
+                    <MudTextField Variant="Variant.Text" T="string" Value="@valueString" ValueChanged="@StringValueChangedAsync" FullWidth="true" Placeholder="@Localizer[LanguageResource.MudDataGrid_FilterValue]" Margin="@Margin.Dense" Immediate="true" DebounceInterval="@(!DataGrid.HasServerData ? 0 : 500.0)" />
                 }
                 else if (fieldType.IsNumber && !(@operator ?? "").EndsWith("empty"))
                 {
-                    <MudNumericField T="double?" Culture="@Column.Culture" Value="@valueNumber" ValueChanged="@NumberValueChangedAsync" FullWidth="true" Placeholder="@Localizer[LanguageResource.MudDataGrid_FilterValue]" Margin="@Margin.Dense" Immediate="true" DebounceInterval="@(!DataGrid.HasServerData ? 0 : 500.0)" />
+                    <MudNumericField Variant="Variant.Text" T="double?" Culture="@Column.Culture" Value="@valueNumber" ValueChanged="@NumberValueChangedAsync" FullWidth="true" Placeholder="@Localizer[LanguageResource.MudDataGrid_FilterValue]" Margin="@Margin.Dense" Immediate="true" DebounceInterval="@(!DataGrid.HasServerData ? 0 : 500.0)" />
                 }
                 else if (fieldType.IsEnum && @operator == FilterOperator.Enum.IsAnyOf)
                 {
-                    <MudSelect T="Enum" MultiSelection="true" SelectedValues="@valueEnums" SelectedValuesChanged="@EnumValuesChangedAsync" FullWidth="true" Dense="true" Margin="@Margin.Dense">
+                    <MudSelect Variant="Variant.Text" T="Enum" MultiSelection="true" SelectedValues="@valueEnums" SelectedValuesChanged="@EnumValuesChangedAsync" FullWidth="true" Dense="true" Margin="@Margin.Dense">
                         @foreach (var item in EnumExtensions.GetSafeEnumValues(fieldType.InnerType))
                         {
                             <MudSelectItem T="Enum" Value="@item">@Localizer[item]</MudSelectItem>
@@ -35,7 +35,7 @@
                 }
                 else if (fieldType.IsEnum)
                 {
-                    <MudSelect T="Enum" Value="@valueEnum" ValueChanged="@EnumValueChangedAsync" FullWidth="true" Dense="true" Margin="@Margin.Dense">
+                    <MudSelect Variant="Variant.Text" T="Enum" Value="@valueEnum" ValueChanged="@EnumValueChangedAsync" FullWidth="true" Dense="true" Margin="@Margin.Dense">
                         <MudSelectItem T="Enum" Value="@(null)"></MudSelectItem>
                         @foreach (var item in EnumExtensions.GetSafeEnumValues(fieldType.InnerType))
                         {
@@ -45,7 +45,7 @@
                 }
                 else if (fieldType.IsBoolean)
                 {
-                    <MudSelect T="bool?" Value="@valueBool" ValueChanged="@BoolValueChangedAsync" FullWidth="true" Dense="true" Margin="@Margin.Dense">
+                    <MudSelect Variant="Variant.Text" T="bool?" Value="@valueBool" ValueChanged="@BoolValueChangedAsync" FullWidth="true" Dense="true" Margin="@Margin.Dense">
                         <MudSelectItem T="bool?" Value="@(null)"></MudSelectItem>
                         <MudSelectItem T="bool?" Value="@(true)">@Localizer[LanguageResource.MudDataGrid_True]</MudSelectItem>
                         <MudSelectItem T="bool?" Value="@(false)">@Localizer[LanguageResource.MudDataGrid_False]</MudSelectItem>
@@ -53,16 +53,16 @@
                 }
                 else if (fieldType.IsDateOnly && !(@operator ?? "").EndsWith("empty"))
                 {
-                    <MudDatePicker Date="@valueDateOnlyForPicker" DateChanged="@DateOnlyValueChangedAsync" Margin="@Margin.Dense" />
+                    <MudDatePicker Variant="Variant.Text" Date="@valueDateOnlyForPicker" DateChanged="@DateOnlyValueChangedAsync" Margin="@Margin.Dense" />
                 }
                 else if (fieldType.IsDateTime && !(@operator ?? "").EndsWith("empty"))
                 {
                     <MudGrid Spacing="0">
                         <MudItem xs="7">
-                            <MudDatePicker Date="@valueDateTimeForPicker" DateChanged="@DateTimeValueChangedAsync" Margin="@Margin.Dense" />
+                            <MudDatePicker Variant="Variant.Text" Date="@valueDateTimeForPicker" DateChanged="@DateTimeValueChangedAsync" Margin="@Margin.Dense" />
                         </MudItem>
                         <MudItem xs="5">
-                            <MudTimePicker Time="@valueTime" TimeChanged="@TimeValueChangedAsync" Margin="@Margin.Dense" />
+                            <MudTimePicker Variant="Variant.Text" Time="@valueTime" TimeChanged="@TimeValueChangedAsync" Margin="@Margin.Dense" />
                         </MudItem>
                     </MudGrid>
                 }
