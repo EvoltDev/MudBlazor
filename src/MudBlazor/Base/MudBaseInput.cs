@@ -226,11 +226,11 @@ namespace MudBlazor
         /// The appearance variation to use.
         /// </summary>
         /// <remarks>
-        /// Defaults to <see cref="Variant.Text"/>.
+        /// Defaults to <see cref="Variant.Outlined"/> (Evolt fork: outlined is the app-wide field style).
         /// </remarks>
         [Parameter]
         [Category(CategoryTypes.FormComponent.Appearance)]
-        public Variant Variant { get; set; } = Variant.Text;
+        public Variant Variant { get; set; } = Variant.Outlined;
 
         /// <summary>
         /// The amount of vertical spacing for this input.
@@ -433,6 +433,20 @@ namespace MudBlazor
         protected bool GetDisabledState() => Disabled || ParentDisabled;
 
         protected bool GetReadOnlyState() => ReadOnly || ParentReadOnly;
+
+        /// <summary>
+        /// Overrides whether the input looks read-only (dashed outline).
+        /// </summary>
+        /// <remarks>
+        /// Defaults to <c>null</c>, which follows <see cref="ReadOnly"/>. Evolt fork: components that make an inner
+        /// input read-only for their own reasons (a select's or a non-editable picker's text box) pass their real
+        /// read-only state here, so an editable select or date picker doesn't look read-only.
+        /// </remarks>
+        [Parameter]
+        [Category(CategoryTypes.FormComponent.Appearance)]
+        public bool? ReadOnlyAppearance { get; set; }
+
+        internal bool ShowsReadOnly => ReadOnlyAppearance ?? GetReadOnlyState();
 
         /// <summary>
         /// Occurs when the value has changed internally.

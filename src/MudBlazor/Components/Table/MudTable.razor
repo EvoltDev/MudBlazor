@@ -27,7 +27,7 @@
             {
                 <div Class="mud-table-smalldevices-sortselect">
                     <CascadingValue Name="SubscribeToParentForm" Value="false" IsFixed>
-                        <MudSelect Value="@Context.CurrentSortLabel" Label="@SortLabel" ValueChanged="@(v => Context.SetSortFunc(v, overrideDirectionNone: true))" T="MudTableSortLabel<T>">
+                        <MudSelect Variant="Variant.Text" Value="@Context.CurrentSortLabel" Label="@SortLabel" ValueChanged="@(v => Context.SetSortFunc(v, overrideDirectionNone: true))" T="MudTableSortLabel<T>">
                             @foreach (var label in Context.SortLabels)
                             {
                                 <MudSelectItem Value="@label">@label.ChildContent</MudSelectItem>

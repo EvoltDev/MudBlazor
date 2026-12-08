@@ -20,6 +20,7 @@
                        HelperTextOnFocus="@HelperTextOnFocus"
                        Variant="@Variant"
                        ReadOnly="@(!Editable || GetReadOnlyState())"
+                       ReadOnlyAppearance="@GetReadOnlyState()"
                        Disabled="@GetDisabledState()"
                        Underline="@Underline"
                        OnAdornmentClick="ToggleStateAsync"

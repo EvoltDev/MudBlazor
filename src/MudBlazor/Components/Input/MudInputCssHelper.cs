@@ -23,6 +23,7 @@ internal static class MudInputCssHelper
             .AddClass("mud-input-underline", baseInput.Underline && baseInput.Variant != Variant.Outlined)
             .AddClass("mud-shrink", shrinkWhen)
             .AddClass("mud-disabled", baseInput.Disabled)
+            .AddClass("mud-input-readonly", baseInput.ShowsReadOnly)
             .AddClass("mud-input-error", baseInput.HasErrors)
             .AddClass($"mud-typography-{baseInput.Typo.ToStringFast(true)}")
             .AddClass(baseInput.Class)

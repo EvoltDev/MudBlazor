@@ -1322,10 +1322,11 @@ namespace MudBlazor.UnitTests.Components
         [Test]
         public void Should_respect_underline_parameter()
         {
+            // Underline only applies to the text variant; the Evolt fork defaults inputs to outlined.
             var underlinedComp = Context.Render<MudDateRangePicker>(parameters
-                => parameters.Add(p => p.Underline, true));
+                => parameters.Add(p => p.Variant, Variant.Text).Add(p => p.Underline, true));
             var notUnderlinedComp = Context.Render<MudDateRangePicker>(parameters
-                => parameters.Add(p => p.Underline, false));
+                => parameters.Add(p => p.Variant, Variant.Text).Add(p => p.Underline, false));
 
             underlinedComp.FindAll(".mud-input-underline").Should().HaveCount(1);
             notUnderlinedComp.FindAll(".mud-input-underline").Should().HaveCount(0);
