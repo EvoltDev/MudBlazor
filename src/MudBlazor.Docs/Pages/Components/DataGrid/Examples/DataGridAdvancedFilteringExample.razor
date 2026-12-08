@@ -10,7 +10,7 @@
         <PropertyColumn Property="x => x.Molar" Title="Molar mass" />
         <PropertyColumn Property="x => x.Group" Title="Category">
             <FilterTemplate>
-                <MudSelect T="string" MultiSelection="true"
+                <MudSelect T="string" MultiSelection="true" Variant="Variant.Text"
                            SelectedValues="@GetFilterValues(context.FilterDefinition!)"
                            SelectedValuesChanged="@(values => SetColumnFilterValues(context, values))"
                            FullWidth="true" Dense="true" Margin="@Margin.Dense"

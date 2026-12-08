@@ -430,7 +430,7 @@ namespace MudBlazor
         [Category(CategoryTypes.FormComponent.Behavior)]
         public string? InputId { get; set; }
 
-        protected bool GetDisabledState() => Disabled || ParentDisabled;
+        protected internal bool GetDisabledState() => Disabled || ParentDisabled;
 
         protected bool GetReadOnlyState() => ReadOnly || ParentReadOnly;
 

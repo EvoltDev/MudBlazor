@@ -67,5 +67,59 @@ namespace MudBlazor.UnitTests.Components
             Context.Render<MudDatePicker>(parameters => parameters.Add(p => p.ReadOnly, true))
                 .FindAll(".mud-input-readonly").Should().HaveCount(1);
         }
+
+        [Test]
+        public void ReadOnlyEditableDateRangeCannotBeTyped()
+        {
+            var comp = Context.Render<MudDateRangePicker>(parameters => parameters
+                .Add(p => p.Editable, true)
+                .Add(p => p.ReadOnly, true));
+
+            comp.FindAll(".mud-input-readonly").Should().HaveCount(1);
+            var inputs = comp.FindAll("input");
+            inputs.Should().HaveCount(2);
+            inputs.Should().OnlyContain(input => input.HasAttribute("readonly"));
+        }
+
+        [Test]
+        public void ReadOnlyMaskedFieldIsMarked()
+        {
+            Context.Render<MudTextField<string>>(parameters => parameters
+                    .Add(p => p.Mask, new PatternMask("0000"))
+                    .Add(p => p.ReadOnly, true))
+                .FindAll(".mud-input-outlined.mud-input-readonly").Should().HaveCount(1);
+            Context.Render<MudTextField<string>>(parameters => parameters.Add(p => p.Mask, new PatternMask("0000")))
+                .FindAll(".mud-input-readonly").Should().BeEmpty();
+        }
+
+        [Test]
+        public void InputDisabledByItsFormIsMarked()
+        {
+            var comp = Context.Render<MudForm>(parameters => parameters
+                .Add(p => p.Disabled, true)
+                .AddChildContent<MudInput<string>>(input => input.Add(p => p.Variant, Variant.Outlined)));
+
+            comp.Find("input").HasAttribute("disabled").Should().BeTrue();
+            comp.FindAll(".mud-input-outlined.mud-disabled").Should().HaveCount(1);
+        }
+
+        [Test]
+        public void ReadOnlyAppearanceOverridesEveryFieldType()
+        {
+            Context.Render<MudTextField<string>>(parameters => parameters.Add(p => p.ReadOnlyAppearance, true))
+                .FindAll(".mud-input-readonly").Should().HaveCount(1);
+            Context.Render<MudNumericField<int>>(parameters => parameters.Add(p => p.ReadOnlyAppearance, true))
+                .FindAll(".mud-input-readonly").Should().HaveCount(1);
+            Context.Render<MudAutocomplete<string>>(parameters => parameters.Add(p => p.ReadOnlyAppearance, true))
+                .FindAll(".mud-input-readonly").Should().HaveCount(1);
+            Context.Render<MudSelect<string>>(parameters => parameters.Add(p => p.ReadOnlyAppearance, true))
+                .FindAll(".mud-input-readonly").Should().HaveCount(1);
+
+            // And the other way round: a read-only field can be told not to look read-only.
+            Context.Render<MudNumericField<int>>(parameters => parameters
+                    .Add(p => p.ReadOnly, true)
+                    .Add(p => p.ReadOnlyAppearance, false))
+                .FindAll(".mud-input-readonly").Should().BeEmpty();
+        }
     }
 }
