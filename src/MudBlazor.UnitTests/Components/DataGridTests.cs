@@ -6784,7 +6784,7 @@ namespace MudBlazor.UnitTests.Components
             await filterInput.InputAsync(new ChangeEventArgs() { Value = "2,2" });
 
             dataGrid.Instance.FilterDefinitions.Count.Should().Be(1);
-            dataGrid.Instance.FilterDefinitions[0].Value.Should().Be(22.0);
+            dataGrid.Instance.FilterDefinitions[0].Value.Should().Be(2.2);
 
             dataGrid.Instance.FilterDefinitions.Clear();
             dataGrid.Render();
@@ -6838,7 +6838,7 @@ namespace MudBlazor.UnitTests.Components
             await filterAmount.InputAsync(new ChangeEventArgs() { Value = "2,2" });
 
             dataGrid.Instance.FilterDefinitions.Count.Should().Be(1);
-            dataGrid.Instance.FilterDefinitions[0].Value.Should().Be(22.0);
+            dataGrid.Instance.FilterDefinitions[0].Value.Should().Be(2.2);
 
             dataGrid.Instance.FilterDefinitions.Clear();
             dataGrid.Render();

@@ -19,7 +19,7 @@ public class ConverterTests : BunitTest
         var comp = Context.Render<ConverterCompTest>(parameters => parameters.Add(x => x.Converter, null));
         var numericComp = comp.FindComponent<MudNumericField<int>>();
         numericComp.Instance.Converter.Should().BeNull();
-        numericComp.Instance.GetConverter().Should().BeOfType<DefaultConverter<int>>();
+        numericComp.Instance.GetConverter().Should().BeOfType<NumericInputConverter<int>>();
 
         await comp.SetParametersAndRenderAsync(parameters => parameters.Add(x => x.Converter, new DeferredConverter<int, string?>()));
 
@@ -28,7 +28,7 @@ public class ConverterTests : BunitTest
 
         await comp.SetParametersAndRenderAsync(parameters => parameters.Add(x => x.Converter, null));
         numericComp.Instance.Converter.Should().BeNull();
-        numericComp.Instance.GetConverter().Should().BeOfType<DefaultConverter<int>>();
+        numericComp.Instance.GetConverter().Should().BeOfType<NumericInputConverter<int>>();
     }
 
     [Test]

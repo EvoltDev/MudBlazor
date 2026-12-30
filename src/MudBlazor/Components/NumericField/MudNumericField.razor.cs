@@ -431,6 +431,16 @@ namespace MudBlazor
             await base.OnAfterRenderAsync(firstRender);
         }
 
+        /// <inheritdoc />
+        protected override IConverter<T?, string?> GetDefaultConverter()
+        {
+            return new NumericInputConverter<T>
+            {
+                Culture = GetCulture,
+                Format = GetFormat
+            };
+        }
+
         protected override async Task OnInitializedAsync()
         {
             // Numeric fields default to an invariant text representation unless Culture, Pattern, or Format is supplied explicitly.
